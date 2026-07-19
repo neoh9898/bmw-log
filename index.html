@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BMW F22 218i — Isaac Neoh</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;--sidebar:#141414;--card:#1c1c1e;--input:#2c2c2e;
+  --blue:#0a84ff;--green:#30d158;--orange:#ff9f0a;--red:#ff453a;
+  --purple:#a78bfa;--cyan:#64d2ff;--yellow:#ffd60a;--indigo:#5e5ce6;
+  --text:#ffffff;--text2:#ebebf599;--text3:#ebebf54d;
+  --border:#ffffff14;--radius:12px;--radius-sm:8px;
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.4;overflow:hidden}
+#app{display:flex;height:100vh;max-width:960px;margin:0 auto;position:relative}
+
+/* SIDEBAR */
+#sidebar{width:200px;min-width:200px;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0}
+.car-header{padding:16px 14px 12px;border-bottom:1px solid var(--border)}
+.car-plate{font-size:10px;letter-spacing:0.08em;color:var(--text2);text-transform:uppercase;margin-bottom:2px}
+.car-name{font-size:13px;font-weight:600;color:var(--text)}
+.car-sub{font-size:11px;color:var(--text3);margin-top:1px}
+.nav-items{padding:8px 0;flex:1}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;border-radius:0;transition:background 0.15s;color:var(--text2);font-size:13px;font-weight:400;border-left:2px solid transparent}
+.nav-item:hover{background:#ffffff08;color:var(--text)}
+.nav-item.active{background:#0a84ff18;color:var(--blue);border-left-color:var(--blue);font-weight:500}
+.nav-item i{font-size:16px;flex-shrink:0;width:18px;text-align:center}
+
+/* MAIN */
+#main{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column}
+.tab-content{display:none;padding:20px;flex:1}
+.tab-content.active{display:block}
+
+/* CARDS */
+.card{background:var(--card);border-radius:var(--radius);padding:16px;border:1px solid var(--border)}
+.card-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-label{font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em}
+.stat-value{font-size:22px;font-weight:600;color:var(--text)}
+.stat-value.blue{color:var(--blue)}
+.stat-value.green{color:var(--green)}
+.stat-value.orange{color:var(--orange)}
+.stat-value.red{color:var(--red)}
+.stat-value-sm{font-size:16px;font-weight:600}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* SECTION HEADERS */
+.section-title{font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.08em;margin:20px 0 10px}
+
+/* PROGRESS BAR */
+.progress-wrap{background:var(--input);border-radius:4px;height:6px;overflow:hidden;margin:8px 0}
+.progress-bar{height:100%;border-radius:4px;transition:width 0.4s}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--radius-sm);border:none;cursor:pointer;font-family:var(--font);font-size:13px;font-weight:500;transition:opacity 0.15s}
+.btn:hover{opacity:0.85}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-ghost{background:var(--input);color:var(--text)}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:6px}
+.btn-icon{padding:6px;border-radius:6px;background:transparent;border:none;cursor:pointer;color:var(--text2);font-size:16px;transition:color 0.15s,background 0.15s}
+.btn-icon:hover{color:var(--text);background:var(--input)}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.badge-orange{background:#ff9f0a22;color:var(--orange)}
+.badge-purple{background:#a78bfa22;color:var(--purple)}
+.badge-cyan{background:#64d2ff22;color:var(--cyan)}
+.badge-blue{background:#0a84ff22;color:var(--blue)}
+.badge-green{background:#30d15822;color:var(--green)}
+.badge-red{background:#ff453a22;color:var(--red)}
+
+/* INPUTS */
+.form-group{margin-bottom:14px}
+.form-label{font-size:12px;color:var(--text2);margin-bottom:5px;display:block}
+.form-control{width:100%;background:var(--input);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;transition:border-color 0.15s}
+.form-control:focus{border-color:var(--blue)}
+.form-control option{background:#1c1c1e}
+select.form-control{appearance:none;cursor:pointer}
+.seg-control{display:flex;background:var(--input);border-radius:var(--radius-sm);padding:2px;gap:2px}
+.seg-btn{flex:1;padding:6px 10px;border-radius:6px;border:none;background:transparent;color:var(--text2);font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.15s}
+.seg-btn.active{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,0.4)}
+
+/* OVERLAY */
+.overlay-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.overlay-box{background:#1c1c1e;border-radius:16px;width:100%;max-width:480px;max-height:80vh;overflow-y:auto;border:1px solid var(--border);position:relative}
+.overlay-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#1c1c1e;z-index:1}
+.overlay-title{font-size:15px;font-weight:600}
+.overlay-close{background:none;border:none;color:rgba(255,255,255,0.7);font-size:20px;cursor:pointer;padding:4px;line-height:1}
+.overlay-close:hover{color:#fff}
+.overlay-body{padding:16px 20px}
+.overlay-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.overlay-item:last-child{border-bottom:none}
+.overlay-item-left{display:flex;align-items:center;gap:10px;flex:1}
+.overlay-item-meta{font-size:11px;color:var(--text3)}
+
+/* SPENDING LIST */
+.spend-item{background:var(--card);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:8px;display:flex;align-items:flex-start;justify-content:space-between;border:1px solid var(--border);position:relative}
+.spend-item-actions{display:flex;gap:4px;flex-shrink:0}
+.spend-item-left{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0}
+.spend-item-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;margin-top:1px}
+.icon-orange{background:#ff9f0a18;color:var(--orange)}
+.icon-purple{background:#a78bfa18;color:var(--purple)}
+.icon-cyan{background:#64d2ff18;color:var(--cyan)}
+.icon-blue{background:#0a84ff18;color:var(--blue)}
+.spend-label{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spend-meta{font-size:11px;color:var(--text3);margin-top:2px}
+.spend-amount{font-size:14px;font-weight:600;flex-shrink:0;text-align:right}
+.spend-amount-sub{font-size:11px;color:var(--text3);margin-top:1px}
+
+/* HISTORY BARS */
+.hist-row{margin-bottom:14px}
+.hist-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hist-label{font-size:13px;font-weight:500}
+.hist-amount{font-size:14px;font-weight:600}
+.hist-bar-wrap{height:8px;border-radius:4px;overflow:hidden;display:flex;background:var(--input)}
+.hist-seg{height:100%;transition:width 0.4s}
+
+/* FINANCE */
+.finance-params{background:var(--card);border-radius:var(--radius);padding:16px;border:1px solid;border-image:linear-gradient(135deg,#0a84ff44,#5e5ce644) 1}
+.param-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.param-row:last-child{border-bottom:none}
+.param-key{color:var(--text2)}
+.param-val{font-weight:500}
+.slider-wrap{margin:12px 0}
+.slider{width:100%;appearance:none;height:4px;border-radius:2px;background:var(--input);outline:none;cursor:pointer}
+.slider::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--blue);cursor:pointer;border:2px solid #fff}
+.emc-breakdown{background:var(--input);border-radius:var(--radius-sm);padding:12px 14px;margin-top:12px}
+.emc-line{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
+.emc-divider{border:none;border-top:1px solid var(--border);margin:8px 0}
+.emc-total{font-size:16px;font-weight:700;border-top:1px solid var(--border);padding-top:10px;margin-top:4px;display:flex;justify-content:space-between}
+
+/* DYNO */
+.dyno-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.dyno-card{background:var(--card);border-radius:var(--radius);padding:20px;border:1px solid var(--border);text-align:center}
+.dyno-card.tuned{border-color:#0a84ff44;background:linear-gradient(135deg,#0a84ff0a,#1c1c1e)}
+.dyno-hp{font-size:36px;font-weight:700;color:var(--blue)}
+.dyno-nm{font-size:20px;font-weight:500;color:var(--text2);margin-top:4px}
+.dyno-gain{font-size:13px;color:var(--green);margin-top:6px}
+
+/* IDEAS */
+.ideas-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.idea-card{background:var(--card);border-radius:var(--radius);padding:14px;border:1px solid var(--border);position:relative}
+.idea-card.pinned{border-color:#0a84ff44}
+.idea-actions{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.idea-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
+.tag-upgrade{background:#0a84ff18;color:var(--blue)}
+.tag-maintenance{background:#ff9f0a18;color:var(--orange)}
+.tag-cosmetic{background:#a78bfa18;color:var(--purple)}
+.tag-tech{background:#64d2ff18;color:var(--cyan)}
+.idea-title{font-size:13px;font-weight:600;margin-bottom:6px}
+.idea-body{font-size:12px;color:var(--text2);line-height:1.5}
+.idea-date{font-size:11px;color:var(--text3);margin-top:8px}
+.pin-icon{color:var(--blue)}
+
+/* ALERT/BANNER */
+.banner{padding:10px 14px;border-radius:var(--radius-sm);font-size:13px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.banner-purple{background:#a78bfa18;border:1px solid #a78bfa44;color:var(--purple)}
+.banner-blue{background:#0a84ff18;border:1px solid #0a84ff44;color:var(--blue)}
+.banner-orange{background:#ff9f0a18;border:1px solid #ff9f0a44;color:var(--orange)}
+
+/* TOOLTIP */
+.tooltip-wrap{position:relative;display:inline-block}
+.tooltip-tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#2c2c2e;border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:50;min-width:180px}
+.tooltip-wrap:hover .tooltip-tip{opacity:1}
+
+/* FX CONVERSION ROW */
+.fx-row{background:var(--input);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--text2);margin-top:6px}
+
+/* CLICKABLE CARD */
+.clickable{cursor:pointer;transition:opacity 0.15s}
+.clickable:hover{opacity:0.8}
+
+/* SETTINGS */
+.danger-zone{border:1px solid #ff453a44;border-radius:var(--radius);padding:16px;margin-top:20px}
+.danger-title{font-size:12px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px}
+
+/* RECENT ACTIVITY */
+.activity-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none}
+
+/* STACKED BAR */
+.year-row{cursor:pointer;padding:10px 14px;background:var(--card);border-radius:var(--radius-sm);margin-bottom:8px;border:1px solid var(--border);transition:opacity 0.15s}
+.year-row:hover{opacity:0.8}
+.year-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.stacked-bar{height:6px;border-radius:3px;overflow:hidden;display:flex;background:var(--input)}
+
+/* MOBILE */
+@media(max-width:640px){
+  #app{flex-direction:column}
+  #sidebar{width:100%;min-width:0;height:auto;flex-direction:row;border-right:none;border-bottom:1px solid var(--border);overflow-x:auto;overflow-y:hidden}
+  .car-header{display:none}
+  .nav-items{display:flex;flex-direction:row;padding:0;overflow-x:auto;flex:1;align-items:center}
+  .nav-item{flex-direction:column;gap:3px;padding:10px 12px;min-width:60px;text-align:center;border-left:none;border-bottom:2px solid transparent;white-space:nowrap}
+  .nav-item.active{background:transparent;border-bottom-color:var(--blue);border-left:none}
+  .nav-item span{font-size:10px}
+  #main{overflow-y:auto}
+  .card-grid-3{grid-template-columns:1fr 1fr;gap:8px}
+  .card-grid-4{grid-template-columns:1fr 1fr;gap:8px}
+  .dyno-grid{grid-template-columns:1fr 1fr}
+  .ideas-grid{grid-template-columns:1fr}
+  .btn-icon{padding:10px;font-size:18px}
+}
+
+/* TOTALS ROW */
+.total-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--card);border-radius:var(--radius-sm);margin-top:10px;cursor:pointer;border:1px solid var(--border);transition:opacity 0.15s}
+.total-row:hover{opacity:0.8}
+
+/* FINANCE SUMMARY CARDS */
+.finance-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+
+/* FUEL STATS */
+.fuel-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+
+/* FORM OVERLAY */
+.form-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto}
+.form-box{background:#1c1c1e;border-radius:16px;width:100%;max-width:440px;border:1px solid var(--border);margin:auto}
+.form-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.form-header-title{font-size:15px;font-weight:600}
+.form-body{padding:16px 20px}
+.form-footer{padding:12px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+.inline-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav id="sidebar">
+    <div class="car-header">
+      <div class="car-plate" id="hdr-plate">SMY4012D</div>
+      <div class="car-name">BMW F22 218i</div>
+      <div class="car-sub" id="hdr-miles">71,000 km</div>
+    </div>
+    <div class="nav-items" id="nav-items"></div>
+  </nav>
+  <main id="main">
+    <div class="tab-content active" id="tab-overview"></div>
+    <div class="tab-content" id="tab-spendings"></div>
+    <div class="tab-content" id="tab-fuel"></div>
+    <div class="tab-content" id="tab-dyno"></div>
+    <div class="tab-content" id="tab-ideas"></div>
+    <div class="tab-content" id="tab-history"></div>
+    <div class="tab-content" id="tab-finance"></div>
+    <div class="tab-content" id="tab-settings"></div>
+  </main>
+</div>
+
+<!-- FORM OVERLAY -->
+<!-- CONFIRM DIALOG (replaces native confirm(), which this sandbox blocks) -->
+<div id="confirm-overlay" class="form-overlay" style="display:none;z-index:300">
+  <div class="form-box" style="max-width:320px">
+    <div class="form-body" style="padding:20px">
+      <div id="confirm-message" style="font-size:14px;margin-bottom:16px;color:var(--text)">Are you sure?</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="confirmDialogResolve(false)">Cancel</button>
+        <button class="btn" style="background:var(--red);color:#fff" onclick="confirmDialogResolve(true)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="form-overlay" class="form-overlay" style="display:none">
+  <div class="form-box">
+    <div class="form-header">
+      <span class="form-header-title" id="form-title">Add Spending</span>
+      <button class="btn-icon" onclick="closeForm()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="form-body" id="form-body"></div>
+    <div class="form-footer">
+      <button class="btn btn-ghost" onclick="closeForm()">Cancel</button>
+      <button class="btn btn-blue" id="form-save-btn" onclick="saveSpending()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- FUEL FORM OVERLAY -->
+<div id="fuel-overlay" class="form-overlay" style="display:none">
+  <div class="form-box">
+    <div class="form-header">
+      <span class="form-header-title" id="fuel-form-title">Add Fill-up</span>
+      <button class="btn-icon" onclick="closeFuelForm()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="form-body" id="fuel-form-body"></div>
+    <div class="form-footer">
+      <button class="btn btn-ghost" onclick="closeFuelForm()">Cancel</button>
+      <button class="btn btn-blue" onclick="saveFuel()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- BREAKDOWN POPUP -->
+<div id="popup-overlay" class="overlay-backdrop" style="display:none" onclick="if(event.target===this)closePopup()">
+  <div class="overlay-box">
+    <div class="overlay-header">
+      <span class="overlay-title" id="popup-title">Breakdown</span>
+      <button class="overlay-close" onclick="closePopup()">✕</button>
+    </div>
+    <div class="overlay-body" id="popup-body"></div>
+  </div>
+</div>
+
+<!-- IDEA FORM -->
+<div id="idea-overlay" class="form-overlay" style="display:none">
+  <div class="form-box">
+    <div class="form-header">
+      <span class="form-header-title">Add Idea</span>
+      <button class="btn-icon" onclick="closeIdeaForm()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="form-body">
+      <div class="form-group"><label class="form-label">Title</label><input class="form-control" id="idea-title-input" placeholder="Idea title"/></div>
+      <div class="form-group"><label class="form-label">Tag</label>
+        <select class="form-control" id="idea-tag-input">
+          <option value="maintenance">Maintenance</option>
+          <option value="upgrade">Upgrade</option>
+          <option value="cosmetic">Cosmetic</option>
+          <option value="tech">Tech</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Notes</label><textarea class="form-control" id="idea-body-input" rows="3" placeholder="Details..."></textarea></div>
+    </div>
+    <div class="form-footer">
+      <button class="btn btn-ghost" onclick="closeIdeaForm()">Cancel</button>
+      <button class="btn btn-blue" onclick="saveIdea()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---- Self-contained inline-SVG icon system (no external font/network dependency) ---- */
+const ICON_PATHS = {
+  'x':'<path d="M18 6 6 18M6 6l12 12"/>',
+  'plus':'<path d="M12 5v14M5 12h14"/>',
+  'pencil':'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  'trash':'<path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+  'check':'<path d="M20 6 9 17l-5-5"/>',
+  'home':'<path d="M3 9.5 12 3l9 6.5"/><path d="M5 10v10h14V10"/>',
+  'settings':'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
+  'calendar-month':'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  'chart-bar':'<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/>',
+  'info-circle':'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/>',
+  'credit-card':'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+  'battery':'<rect x="1" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/>',
+  'upload':'<path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 21h14"/>',
+  'copy':'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  'shield':'<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5Z"/>',
+  'rocket':'<path d="M12 2c2.5 2 4 5 4 9 0 3-2 5-4 6-2-1-4-3-4-6 0-4 1.5-7 4-9Z"/><path d="M9 14l-3 4 4-1"/><path d="M15 14l3 4-4-1"/><circle cx="12" cy="9" r="1.5"/>',
+  'package':'<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>',
+  'parking':'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>',
+  'receipt':'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2Z"/><path d="M9 7h6M9 11h6"/>',
+  'gas-station':'<path d="M4 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16"/><path d="M4 21h9"/><path d="M13 8h2.5L18 10.5V18a1.5 1.5 0 0 1-3 0v-3h-2"/>',
+  'tool':'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94Z"/>',
+  'sparkles':'<path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5Z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7Z"/>',
+  'pin':'<path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/>',
+  'pin-filled':'<path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="9" r="2.3" fill="#1c1c1e"/>',
+  'circle':'<circle cx="12" cy="12" r="9"/>',
+  'dots-circle-horizontal':'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="16" cy="12" r="1" fill="currentColor"/>',
+  'gauge':'<path d="M12 14 15 10"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/><path d="M4 14a8 8 0 1 1 16 0"/>',
+  'car':'<path d="M3 17h1a2 2 0 1 0 4 0h8a2 2 0 1 0 4 0h1v-4l-2-5a2 2 0 0 0-2-1H8a2 2 0 0 0-2 1L4 13v4Z"/>',
+  'bulb':'<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 2Z"/>',
+  'calculator':'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
+  'oil':'<path d="M12 2s6 7 6 11a6 6 0 1 1-12 0c0-4 6-11 6-11Z"/>',
+  'tint':'<path d="M12 2s6 7 6 11a6 6 0 1 1-12 0c0-4 6-11 6-11Z"/>',
+  'brake':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+  'air-conditioning':'<rect x="2" y="6" width="20" height="6" rx="2"/><path d="M6 12v6M10 12v8M14 12v6M18 12v8"/>',
+  'roll':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'
+};
+function paintIcons(root){
+  (root||document).querySelectorAll('i.ti').forEach(el=>{
+    if(el.dataset.iconPainted) return;
+    const cls = Array.from(el.classList).find(c=>c!=='ti' && c.indexOf('ti-')===0);
+    if(!cls) return;
+    const name = cls.slice(3);
+    const d = ICON_PATHS[name];
+    if(!d) return;
+    el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-0.15em;display:inline-block">'+d+'</svg>';
+    el.dataset.iconPainted = '1';
+  });
+}
+new MutationObserver(()=>paintIcons(document)).observe(document.documentElement, {childList:true, subtree:true});
+document.addEventListener('DOMContentLoaded', ()=>paintIcons(document));
+paintIcons(document);
+/* ---- end icon system ---- */
+
+/* ---- Custom confirm dialog (native confirm() is blocked in this sandbox) ---- */
+let confirmDialogResolver=null;
+function appConfirm(message){
+  return new Promise(resolve=>{
+    confirmDialogResolver=resolve;
+    document.getElementById('confirm-message').textContent=message;
+    document.getElementById('confirm-overlay').style.display='flex';
+  });
+}
+function confirmDialogResolve(val){
+  document.getElementById('confirm-overlay').style.display='none';
+  if(confirmDialogResolver) confirmDialogResolver(val);
+  confirmDialogResolver=null;
+}
+function appAlert(message){
+  try{ alert(message); }catch(e){ /* blocked in sandbox — fail silently, don't break the caller */ }
+}
+
+// ============================================================
+// CONSTANTS
+// ============================================================
+const KEY = 'bmwlog37';
+const CUTOFF = '2026-06-01';
+const HIST_START = '2026-06-01';
+const PURCHASE_DATE = '2026-06-01';
+const HARDCODED_INSTALMENT = 1039;
+const PURCHASE_PRICE = 61800;
+const DOWN_PAYMENT = 12450;
+const LOAN_AMOUNT = 49350;
+const LOAN_MONTHS = 50;
+const ANNUAL_SCOPE = 'Oil change · Oil filter change · Engine air filter cleaning · Inspect brake pad thickness · Inspect rotor/disc wear · Inspect bushings and suspension · Check coolant system';
+
+const DEFAULT_DATA = {
+  settings: { nick:'My BMW', plate:'SMY4012D', miles:71000, oilint:10000 },
+  maint: [
+    { cat:'maintenance', type:'detail', custom:'Ceramic coating + full detailing — Goodwood Detailing', km:0, sgd:750, origAmt:750, origCur:'SGD', fxRate:1, date:'2026-07-04', nextDate:'2027-07-04', notes:'' },
+    { cat:'upgrade', type:'suspension', custom:'Eibach Pro Kit springs — Baanvelgen', km:0, sgd:349.46, origAmt:349.46, origCur:'SGD', fxRate:1, date:'2026-07-08', nextDate:'', notes:'' },
+    { cat:'upgrade', type:'tune', custom:'Custom ECU + gearbox tune — Monster Tune, Alvin Tan', km:0, sgd:1242.60, origAmt:1242.60, origCur:'SGD', fxRate:1, date:'2026-06-27', nextDate:'', notes:'' },
+    { cat:'maintenance', type:'tire', custom:'Michelin PS5 — 225/40R18 front, 245/35R18 rear', km:0, sgd:1150, origAmt:1150, origCur:'SGD', fxRate:1, date:'2026-06-27', nextDate:'2028-06-27', notes:'' },
+    { cat:'maintenance', type:'wash', custom:'Air-con filter replacement', km:0, sgd:71, origAmt:71, origCur:'SGD', fxRate:1, date:'2026-06-27', nextDate:'2027-06-27', notes:'' },
+    { cat:'others', type:'insurance', custom:'Car insurance — Singlife', km:0, sgd:1510.99, origAmt:1510.99, origCur:'SGD', fxRate:1, date:'2026-06-18', nextDate:'2027-06-18', notes:'' },
+    { cat:'others', type:'tax', custom:'Road tax', km:0, sgd:157, origAmt:157, origCur:'SGD', fxRate:1, date:'2026-06-19', nextDate:'2027-06-19', notes:'' },
+    { cat:'others', type:'tint', custom:'3M Crystalline window film — Car Master 96', km:0, sgd:559.26, origAmt:1700, origCur:'MYR', fxRate:3.04, date:'2026-04-07', nextDate:'2031-04-07', notes:'' },
+    { cat:'maintenance', type:'oil', custom:'Annual servicing', km:70000, sgd:0, origAmt:0, origCur:'SGD', fxRate:1, date:'2026-06-20', nextDate:'2027-06-20', notes:'No invoice. '+ANNUAL_SCOPE, noInvoice:true },
+    { cat:'maintenance', type:'oil', custom:'Annual servicing — Revol Carz', km:58091, sgd:1115, origAmt:1115, origCur:'SGD', fxRate:1, date:'2024-10-10', nextDate:'', notes:'' },
+    { cat:'maintenance', type:'repair', custom:'Turbocharger replacement — BMW Performance Motors', km:57192, sgd:6760.20, origAmt:6760.20, origCur:'SGD', fxRate:1, date:'2024-09-17', nextDate:'', notes:'' },
+    { cat:'maintenance', type:'repair', custom:'Rear tailamp wiring repair', km:0, sgd:150, origAmt:150, origCur:'SGD', fxRate:1, date:'2024-08-07', nextDate:'', notes:'' },
+    { cat:'maintenance', type:'repair', custom:'Engine + gearbox mounts, crankshaft pulley — Revol Carz', km:52760, sgd:2600, origAmt:2600, origCur:'SGD', fxRate:1, date:'2024-03-25', nextDate:'', notes:'' },
+    { cat:'maintenance', type:'oil', custom:'Annual servicing — Avantage VAG', km:51842, sgd:595, origAmt:595, origCur:'SGD', fxRate:1, date:'2024-02-27', nextDate:'', notes:'' },
+    { cat:'maintenance', type:'ac', custom:'Air-con compressor + condenser — GSC Auto', km:51452, sgd:1929.30, origAmt:1929.30, origCur:'SGD', fxRate:1, date:'2024-02-08', nextDate:'', notes:'' },
+    { cat:'maintenance', type:'brake', custom:'Wheel speed sensor, brake pads — Avantage VAG', km:48042, sgd:655.56, origAmt:655.56, origCur:'SGD', fxRate:1, date:'2023-09-07', nextDate:'', notes:'' },
+    { cat:'maintenance', type:'repair', custom:'Front + rear brake discs, anti-roll bar links — Avantage VAG', km:45693, sgd:1004.40, origAmt:1004.40, origCur:'SGD', fxRate:1, date:'2023-06-09', nextDate:'', notes:'' },
+    { cat:'maintenance', type:'oil', custom:'Annual servicing — Avantage VAG', km:43366, sgd:987, origAmt:987, origCur:'SGD', fxRate:1, date:'2023-03-23', nextDate:'', notes:'' },
+    { cat:'maintenance', type:'battery', custom:'BMW AGM battery 80Ah — BMW Performance Motors', km:36527, sgd:588.05, origAmt:588.05, origCur:'SGD', fxRate:1, date:'2022-04-21', nextDate:'2026-04-21', notes:'' },
+    { cat:'maintenance', type:'oil', custom:'Annual servicing — BMW Performance Motors', km:36527, sgd:411.63, origAmt:411.63, origCur:'SGD', fxRate:1, date:'2022-04-21', nextDate:'', notes:'' },
+  ],
+  fuel: [],
+  ideas: [
+    { id: uid(), title:'Fix air-con cooling coil', tag:'maintenance', body:'GSC noted the cooling coil may cause leaking gas. Plan before it fails.', date:'2026-07-01', pinned:true },
+    { id: uid(), title:'Driver front door speaker', tag:'upgrade', body:'Revol Carz flagged this in Oct 2024 service.', date:'2026-07-01', pinned:false },
+  ]
+};
+
+// ============================================================
+// UTILS
+// ============================================================
+function uid(){ return Math.random().toString(36).slice(2,10) }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;') }
+function fmt(n){ return 'S$'+(+n||0).toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2}) }
+function fmtN(n){ return (n||0).toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2}) }
+function today(){ return new Date().toISOString().slice(0,10) }
+function parseDate(s){ return s ? new Date(s+'T00:00:00') : null }
+function monthKey(d){ const dt=parseDate(d); return dt ? dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0') : '' }
+function monthLabel(mk){ const [y,m]=mk.split('-'); const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return mn[+m-1]+' '+y }
+function currentMonthKey(){ const n=new Date(); return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0') }
+function daysBetween(a,b){ return (parseDate(b)-parseDate(a))/(1000*86400) }
+function monthsBetween(a,b){ return Math.max(0,daysBetween(a,b)/30.44) }
+
+// Load / save
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){ const d=JSON.parse(raw); return Object.assign({},DEFAULT_DATA,d); }
+  }catch(e){}
+  const d=JSON.parse(JSON.stringify(DEFAULT_DATA));
+  d.maint=d.maint.map(m=>({...m,id:uid()}));
+  d.fuel=d.fuel.map(f=>({...f,id:uid()}));
+  return d;
+}
+// save() must NEVER throw synchronously — this environment's iframe sandbox
+// blocks localStorage, and an uncaught throw here would silently abort
+// whatever code called save() (closing forms, re-rendering lists, etc).
+function save(d){
+  try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){ /* sandboxed: ignore */ }
+  try{
+    if(window.storage && window.storage.set){
+      window.storage.set(KEY, JSON.stringify(d), false).catch(()=>{});
+    }
+  }catch(e){ /* ignore */ }
+}
+async function loadRemote(){
+  try{
+    if(window.storage && window.storage.get){
+      const r = await window.storage.get(KEY, false);
+      if(r && r.value){ const d=JSON.parse(r.value); return Object.assign({},DEFAULT_DATA,d); }
+    }
+  }catch(e){ /* key not found or storage unavailable, fall through */ }
+  return load();
+}
+// Guarantees every entry has a stable, unique id. Older/legacy entries
+// (or entries synced from an earlier version of this app) may be missing
+// ids, which breaks edit/delete since they're looked up by id — this
+// backfills any that are missing, on every load, not just the first one.
+function ensureIds(d){
+  const seen=new Set();
+  ['maint','fuel','ideas'].forEach(key=>{
+    if(!Array.isArray(d[key])) return;
+    d[key]=d[key].map(item=>{
+      let id=item.id;
+      if(!id || seen.has(id)) id=uid();
+      seen.add(id);
+      return {...item, id};
+    });
+  });
+  return d;
+}
+
+let DATA = ensureIds(load()); // synchronous placeholder (localStorage or defaults) so nothing crashes pre-load
+if(!DATA.fuel) DATA.fuel=[];
+if(!DATA.ideas) DATA.ideas=JSON.parse(JSON.stringify(DEFAULT_DATA.ideas));
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+const TABS = [
+  { id:'overview', label:'Overview', icon:'ti-home' },
+  { id:'spendings', label:'Spendings', icon:'ti-credit-card' },
+  { id:'fuel', label:'Fuel log', icon:'ti-gas-station' },
+  { id:'dyno', label:'Dyno results', icon:'ti-chart-bar' },
+  { id:'ideas', label:'Ideas board', icon:'ti-bulb' },
+  { id:'history', label:'History', icon:'ti-calendar-month' },
+  { id:'finance', label:'Finance', icon:'ti-calculator' },
+  { id:'settings', label:'Settings', icon:'ti-settings' },
+];
+let currentTab = 'overview';
+let fromFuelContext = false;
+
+function buildNav(){
+  const nav=document.getElementById('nav-items');
+  nav.innerHTML=TABS.map(t=>`<div class="nav-item ${t.id===currentTab?'active':''}" onclick="goTab('${t.id}')"><i class="ti ${t.icon}"></i><span>${t.label}</span></div>`).join('');
+}
+
+function goTab(id,opts={}){
+  currentTab=id;
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  buildNav();
+  renderTab(id,opts);
+}
+
+function renderTab(id,opts={}){
+  switch(id){
+    case 'overview': renderOverview(); break;
+    case 'spendings': renderSpendings(opts); break;
+    case 'fuel': renderFuel(opts); break;
+    case 'dyno': renderDyno(); break;
+    case 'ideas': renderIdeas(); break;
+    case 'history': renderHistory(); break;
+    case 'finance': renderFinance(); break;
+    case 'settings': renderSettings(); break;
+  }
+}
+
+// ============================================================
+// OVERVIEW TAB
+// ============================================================
+function getOwnedEntries(){ return DATA.maint.filter(m=>m.date>=CUTOFF) }
+function getSpentSinceOwned(){ return getOwnedEntries().filter(m=>!m.noInvoice).reduce((s,m)=>s+m.sgd,0) }
+function getMaintCount(){ return DATA.maint.filter(m=>m.cat==='maintenance').length }
+
+function getLastOilEntry(){
+  const oils=DATA.maint.filter(m=>m.type==='oil'&&m.km>0).sort((a,b)=>b.km-a.km);
+  return oils[0]||null;
+}
+
+function amortisedMonthly(){
+  const now=new Date();
+  const items=getOwnedEntries().filter(m=>!m.noInvoice&&m.nextDate);
+  const maint=[],others=[],fuel=[];
+  const parkingEntries=getOwnedEntries().filter(m=>m.type==='parking');
+
+  items.forEach(m=>{
+    const months=monthsBetween(m.date,m.nextDate);
+    if(months<=0) return;
+    const perMo=m.sgd/months;
+    if(m.cat==='maintenance') maint.push({...m,perMo});
+    else if(m.cat==='others'&&m.type!=='fuel2'&&m.type!=='parking'&&m.type!=='instalment') others.push({...m,perMo});
+  });
+
+  // fuel from fuel log
+  const fuelEntries=getOwnedEntries().filter(m=>m.type==='fuel2'&&m.nextDate);
+  fuelEntries.forEach(m=>{ const months=monthsBetween(m.date,m.nextDate); if(months>0) fuel.push({...m,perMo:m.sgd/months}); });
+  // also avg from fuel log
+  const fuelLog=DATA.fuel||[];
+  let fuelAvg=0;
+  if(fuelLog.length>0){
+    const recent=fuelLog.slice(-3);
+    fuelAvg=recent.reduce((s,f)=>s+(+f.price||0),0)/recent.length;
+  }
+
+  const parking=parkingEntries.reduce((s,m)=>s+m.sgd,0);
+  const maintTotal=maint.reduce((s,m)=>s+m.perMo,0);
+  const othersTotal=others.reduce((s,m)=>s+m.perMo,0);
+  const fuelTotal=fuel.reduce((s,m)=>s+m.perMo,0)+(fuelAvg||0);
+  const parkTotal=parking/Math.max(1,monthsBetween(CUTOFF,today()));
+
+  return { maint, others, fuel, parking:parkingEntries, maintTotal, othersTotal, fuelTotal, parkTotal };
+}
+
+function renderOverview(){
+  const el=document.getElementById('tab-overview');
+  const spent=getSpentSinceOwned();
+  const maintCount=getMaintCount();
+  const settings=DATA.settings;
+  const miles=settings.miles||71000;
+  const oilint=settings.oilint||10000;
+  const lastOil=getLastOilEntry();
+  const lastOilKm=lastOil?lastOil.km:0;
+  const kmSince=miles-lastOilKm;
+  const kmRemaining=oilint-kmSince;
+  const pct=Math.min(100,(kmSince/oilint)*100);
+  const barColor=pct<70?'var(--green)':pct<90?'var(--orange)':'var(--red)';
+
+  const now=new Date();
+  const monthYr=['January','February','March','April','May','June','July','August','September','October','November','December'][now.getMonth()]+' '+now.getFullYear();
+  const {maintTotal,othersTotal,fuelTotal,parkTotal,maint,others,fuel,parking}=amortisedMonthly();
+  const grandTotal=maintTotal+othersTotal+fuelTotal+parkTotal+HARDCODED_INSTALMENT;
+
+  // Spend by year
+  const byYear={};
+  getOwnedEntries().filter(m=>!m.noInvoice).forEach(m=>{
+    const y=m.date.slice(0,4);
+    if(!byYear[y]) byYear[y]={total:0,maint:0,upgrade:0,others:0};
+    byYear[y].total+=m.sgd;
+    if(m.cat==='maintenance') byYear[y].maint+=m.sgd;
+    else if(m.cat==='upgrade') byYear[y].upgrade+=m.sgd;
+    else byYear[y].others+=m.sgd;
+  });
+  const years=Object.keys(byYear).sort().reverse();
+  const maxYear=years.reduce((mx,y)=>Math.max(mx,byYear[y].total),0)||1;
+
+  // Recent activity
+  const all=[...DATA.maint,...(DATA.fuel||[]).map(f=>({...f,_fuel:true,cat:'others',custom:f.station||'Fill-up',sgd:+f.price||0,date:f.date}))];
+  const recent=all.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+
+  el.innerHTML=`
+  <div class="card-grid-3" style="margin-bottom:12px">
+    <div class="card clickable" onclick="openSpentPopup()">
+      <div class="stat-label">Spent since Jun 2026</div>
+      <div class="stat-value blue">${fmt(spent)}</div>
+      <div class="stat-sub">tap to view breakdown</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Current mileage</div>
+      <div class="stat-value">${miles.toLocaleString('en-SG')} km</div>
+      <div class="stat-sub">${settings.plate}</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Services logged</div>
+      <div class="stat-value">${maintCount}</div>
+      <div class="stat-sub">all time</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <div class="stat-label">Annual service progress</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" style="width:${pct}%;background:${barColor}"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-top:4px">
+      <span>${kmSince.toLocaleString()} km since last (at ${lastOilKm.toLocaleString()} km)</span>
+      <span style="color:${barColor}">${kmRemaining>0?kmRemaining.toLocaleString()+' km left':'SERVICE DUE'}</span>
+    </div>
+  </div>
+
+  <div class="section-title">Est. spend ${monthYr} (amortised)</div>
+  <div class="card-grid-4" style="margin-bottom:8px">
+    <div class="card clickable" onclick="openAmortPopup('maint')" title="Click for breakdown">
+      <div class="stat-label">Maintenance / mo</div>
+      <div class="stat-value-sm">${fmt(maintTotal)}</div>
+    </div>
+    <div class="card clickable" onclick="openAmortPopup('others')" title="Click for breakdown">
+      <div class="stat-label">Others / mo</div>
+      <div class="stat-value-sm">${fmt(othersTotal)}</div>
+    </div>
+    <div class="card clickable" onclick="openAmortPopup('fuel')" title="Click for breakdown">
+      <div class="stat-label">Fuel / mo</div>
+      <div class="stat-value-sm">${fmt(fuelTotal)}</div>
+    </div>
+    <div class="card clickable" onclick="openAmortPopup('parking')" title="Click for breakdown">
+      <div class="stat-label">Parking & Toll / mo</div>
+      <div class="stat-value-sm">${fmt(parkTotal)}</div>
+    </div>
+  </div>
+  <div class="total-row" onclick="openAmortPopup('total')">
+    <div>
+      <span style="font-size:13px;font-weight:500">Est. total / month</span>
+      <span style="font-size:11px;color:var(--text3);margin-left:8px">incl. S$1,039 instalment</span>
+    </div>
+    <span style="font-size:16px;font-weight:700;color:var(--blue)">${fmt(grandTotal)}</span>
+  </div>
+
+  <div class="section-title">Spend by year (Jun 2026+)</div>
+  ${years.length===0?`<div style="color:var(--text3);font-size:13px">No owned-period entries yet.</div>`:''}
+  ${years.map(y=>`
+  <div class="year-row" onclick="openYearPopup('${y}')">
+    <div class="year-header">
+      <span style="font-size:13px;font-weight:600">${y}</span>
+      <span style="font-size:14px;font-weight:600">${fmt(byYear[y].total)}</span>
+    </div>
+    <div class="stacked-bar">
+      <div style="width:${(byYear[y].maint/maxYear*100).toFixed(1)}%;background:var(--orange)"></div>
+      <div style="width:${(byYear[y].upgrade/maxYear*100).toFixed(1)}%;background:var(--purple)"></div>
+      <div style="width:${(byYear[y].others/maxYear*100).toFixed(1)}%;background:var(--cyan)"></div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:6px;font-size:11px;color:var(--text3)">
+      <span style="color:var(--orange)">■</span> Maint ${fmt(byYear[y].maint)}
+      <span style="color:var(--purple)">■</span> Upgrade ${fmt(byYear[y].upgrade)}
+      <span style="color:var(--cyan)">■</span> Others ${fmt(byYear[y].others)}
+    </div>
+  </div>`).join('')}
+
+  <div class="section-title">Recent activity</div>
+  <div class="card">
+    ${recent.map(e=>catBadge(e)+'').map((b,i)=>{
+      const e=recent[i];
+      const isF=e._fuel;
+      return `<div class="activity-item">
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+            ${isF?'<span class="badge badge-indigo" style="background:#5e5ce618;color:var(--indigo)">Fuel</span>':catBadge(e)}
+            <span style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(e.custom||e.station||'Fill-up')}</span>
+          </div>
+          <span style="font-size:11px;color:var(--text3)">${e.date}${e.km?' · '+e.km.toLocaleString()+' km':''}</span>
+        </div>
+        <span style="font-size:13px;font-weight:600;flex-shrink:0">${fmt(e.sgd||e.price)}</span>
+      </div>`;
+    }).join('')}
+  </div>
+  `;
+}
+
+function catBadge(e){
+  if(e.cat==='maintenance') return '<span class="badge badge-orange">Maint</span>';
+  if(e.cat==='upgrade') return '<span class="badge badge-purple">Upgrade</span>';
+  return '<span class="badge badge-cyan">Others</span>';
+}
+
+// ============================================================
+// POPUP HELPERS
+// ============================================================
+function openPopup(title,html){
+  document.getElementById('popup-title').textContent=title;
+  document.getElementById('popup-body').innerHTML=html;
+  document.getElementById('popup-overlay').style.display='flex';
+}
+function closePopup(){ document.getElementById('popup-overlay').style.display='none'; }
+
+function openSpentPopup(){
+  const entries=getOwnedEntries().filter(m=>!m.noInvoice);
+  const total=entries.reduce((s,m)=>s+m.sgd,0);
+  const html=`
+    <div style="margin-bottom:8px;font-size:12px;color:var(--text3)">${entries.length} entries · ${fmt(total)} total</div>
+    ${entries.sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`
+    <div class="overlay-item">
+      <div class="overlay-item-left">
+        ${catBadge(e)}
+        <div>
+          <div style="font-size:13px;font-weight:500">${esc(e.custom||e.type)}</div>
+          <div class="overlay-item-meta">${e.date}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:13px;font-weight:600">${fmt(e.sgd)}</span>
+        <button class="btn btn-ghost btn-sm" onclick="editFromPopup('${e.id}')">Edit</button>
+      </div>
+    </div>`).join('')}
+  `;
+  openPopup('Spent since Jun 2026',html);
+}
+
+function openAmortPopup(bucket){
+  const {maint,others,fuel,parking,maintTotal,othersTotal,fuelTotal,parkTotal}=amortisedMonthly();
+  const now=new Date();
+  const monthYr=['January','February','March','April','May','June','July','August','September','October','November','December'][now.getMonth()]+' '+now.getFullYear();
+  let items=[],title='';
+  if(bucket==='maint'){ items=maint; title='Maintenance / mo breakdown'; }
+  else if(bucket==='others'){ items=others; title='Others / mo breakdown'; }
+  else if(bucket==='fuel'){ items=fuel; title='Fuel / mo breakdown'; }
+  else if(bucket==='parking'){ items=parking.map(p=>({...p,perMo:p.sgd})); title='Parking / mo breakdown'; }
+  else if(bucket==='total'){
+    const all=[...maint,...others,...fuel,...parking.map(p=>({...p,perMo:p.sgd}))];
+    const html=`
+      <div style="font-size:12px;color:var(--text3);margin-bottom:8px">Amortised estimate for ${monthYr}</div>
+      <div class="emc-line"><span>Maintenance</span><span>${fmt(maintTotal)}</span></div>
+      <div class="emc-line"><span>Others</span><span>${fmt(othersTotal)}</span></div>
+      <div class="emc-line"><span>Fuel</span><span>${fmt(fuelTotal)}</span></div>
+      <div class="emc-line"><span>Parking & Toll</span><span>${fmt(parkTotal)}</span></div>
+      <div class="emc-line"><span>Instalment (fixed)</span><span>${fmt(HARDCODED_INSTALMENT)}</span></div>
+      <hr class="emc-divider"/>
+      <div class="emc-total"><span>Est. total / month</span><span style="color:var(--blue)">${fmt(maintTotal+othersTotal+fuelTotal+parkTotal+HARDCODED_INSTALMENT)}</span></div>
+    `;
+    openPopup('Monthly cost breakdown',html); return;
+  }
+  const html=items.length===0?'<div style="color:var(--text3)">No entries in this category.</div>':
+    items.map(e=>`<div class="overlay-item">
+      <div class="overlay-item-left">
+        <div>
+          <div style="font-size:13px;font-weight:500">${esc(e.custom||e.type)}</div>
+          <div class="overlay-item-meta">${e.date}${e.nextDate?' → '+e.nextDate:''}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="text-align:right">
+          <div style="font-size:13px;font-weight:600">${fmt(e.perMo)}/mo</div>
+          <div class="overlay-item-meta">${fmt(e.sgd)} total</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="editFromPopup('${e.id}')">Edit</button>
+      </div>
+    </div>`).join('');
+  openPopup(title,html);
+}
+
+function openYearPopup(y){
+  const entries=getOwnedEntries().filter(m=>!m.noInvoice&&m.date.startsWith(y));
+  const total=entries.reduce((s,m)=>s+m.sgd,0);
+  const html=`
+    <div style="margin-bottom:8px;font-size:12px;color:var(--text3)">${entries.length} entries · ${fmt(total)} total</div>
+    ${entries.sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`
+    <div class="overlay-item">
+      <div class="overlay-item-left">
+        ${catBadge(e)}
+        <div>
+          <div style="font-size:13px;font-weight:500">${esc(e.custom||e.type)}</div>
+          <div class="overlay-item-meta">${e.date}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:13px;font-weight:600">${fmt(e.sgd)}</span>
+        <button class="btn btn-ghost btn-sm" onclick="editFromPopup('${e.id}')">Edit</button>
+      </div>
+    </div>`).join('')}
+  `;
+  openPopup(`${y} spending breakdown`,html);
+}
+
+function editFromPopup(id){
+  closePopup();
+  goTab('spendings',{editId:id});
+}
+
+// ============================================================
+// SPENDINGS TAB
+// ============================================================
+const TYPE_MAP={
+  'oil':'Annual servicing','tire':'Tire service','brake':'Brake service','suspension':'Suspension',
+  'wash':'Air-con / wash','battery':'Battery','ac':'Air-con','tint':'Window tint',
+  'detail':'Detailing','repair':'Repair','parts':'Parts / accessories','tune':'Tune / ECU',
+  'tax':'Road tax','insurance':'Insurance','instalment':'Monthly instalment','fuel2':'Fuel',
+  'parking':'Parking / Toll'
+};
+const CAT_ICON_MAP={
+  maintenance:'ti-tool',upgrade:'ti-rocket',others:'ti-dots-circle-horizontal',
+  oil:'ti-oil',tire:'ti-circle',brake:'ti-brake',detail:'ti-sparkles',
+  wash:'ti-air-conditioning',battery:'ti-battery',repair:'ti-tool',
+  tune:'ti-gauge',tax:'ti-receipt',insurance:'ti-shield',tint:'ti-tint',
+  parking:'ti-parking',fuel2:'ti-gas-station',parts:'ti-package',suspension:'ti-car'
+};
+
+let spendFilter='all';
+
+function renderSpendings(opts={}){
+  const el=document.getElementById('tab-spendings');
+  const allMaint=[...DATA.maint].sort((a,b)=>b.date.localeCompare(a.date));
+  const allFuel=(DATA.fuel||[]).map(f=>({...f,_fuel:true,cat:'others',custom:f.station?`Fuel — ${f.station}`:'Fuel fill-up',type:'fuel2',sgd:+f.price||0,km:f.odo||0})).sort((a,b)=>b.date.localeCompare(a.date));
+  
+  const combined=[...allMaint,...allFuel].sort((a,b)=>b.date.localeCompare(a.date));
+
+  el.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2 style="font-size:17px;font-weight:600">Spendings</h2>
+      <button class="btn btn-blue" onclick="openForm()"><i class="ti ti-plus"></i> Add</button>
+    </div>
+    <div id="spend-list">
+      ${combined.map(e=>spendItemHtml(e)).join('')}
+      ${combined.length===0?'<div style="color:var(--text3);text-align:center;padding:40px 0">No entries yet</div>':''}
+    </div>
+  `;
+  if(opts.editId){
+    const entry=DATA.maint.find(m=>m.id===opts.editId);
+    if(entry) openForm(entry);
+  }
+  if(opts.openForm) openForm();
+  if(opts.openFuelForm) openFuelFormFromSpendings();
+}
+
+function spendItemHtml(e){
+  const isF=e._fuel;
+  const isCutoff=e.date<CUTOFF;
+  const iconClass=e.cat==='maintenance'?'icon-orange':e.cat==='upgrade'?'icon-purple':'icon-cyan';
+  const icon=CAT_ICON_MAP[e.type]||CAT_ICON_MAP[e.cat]||'ti-receipt';
+  const label=e.custom||TYPE_MAP[e.type]||e.type;
+  const preTag=isCutoff?'<span class="badge" style="background:#ffffff0a;color:var(--text3);font-size:10px">pre-ownership</span>':'';
+
+  if(isF){
+    return `<div class="spend-item">
+      <div class="spend-item-left">
+        <div class="spend-item-icon icon-blue"><i class="ti ti-gas-station"></i></div>
+        <div style="min-width:0">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="badge" style="background:#a78bfa18;color:var(--purple);font-size:10px">Fuel log</span>
+            <span class="spend-label">${label}</span>
+          </div>
+          <div class="spend-meta">${e.date}${e.km?' · '+e.km.toLocaleString()+' km':''} · ${e.litres||'?'}L · ${e.fueltype||''}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+        <div class="spend-item-actions">
+          <button class="btn-icon" title="Edit in Fuel log" onclick="goTab('fuel',{editId:'${e.id}'})"><i class="ti ti-pencil"></i></button>
+        </div>
+        <div style="text-align:right">
+          <div class="spend-amount">${fmt(e.sgd)}</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  return `<div class="spend-item">
+    <div class="spend-item-left">
+      <div class="spend-item-icon ${iconClass}"><i class="ti ${icon}"></i></div>
+      <div style="min-width:0">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          ${catBadge(e)} ${preTag}
+          <span class="spend-label">${label}</span>
+          ${e.noInvoice?'<span class="badge" style="background:#ffffff0a;color:var(--text3);font-size:10px">no invoice</span>':''}
+        </div>
+        <div class="spend-meta">${e.date}${e.km?' · '+e.km.toLocaleString()+' km':''}${e.nextDate?' · next: '+e.nextDate:''}</div>
+        ${e.notes?`<div class="spend-meta" style="margin-top:2px">${esc(e.notes)}</div>`:''}
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+      <div class="spend-item-actions">
+        <button class="btn-icon" onclick="openForm(DATA.maint.find(m=>m.id==='${e.id}'))"><i class="ti ti-pencil"></i></button>
+        <button class="btn-icon" style="color:var(--red)" onclick="deleteEntry('${e.id}')"><i class="ti ti-trash"></i></button>
+      </div>
+      <div style="text-align:right">
+        <div class="spend-amount">${fmt(e.sgd)}</div>
+        ${e.origCur!=='SGD'?`<div class="spend-amount-sub">${e.origCur} ${fmtN(e.origAmt)}</div>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+async function deleteEntry(id){
+  if(!await appConfirm('Delete this entry?')) return;
+  DATA.maint=DATA.maint.filter(m=>m.id!==id);
+  save(DATA);
+  renderTab('spendings');
+}
+
+// ============================================================
+// FORM (SPENDING)
+// ============================================================
+let editingEntry=null;
+let fuelFromSpendContext=false;
+
+function openForm(entry=null){
+  editingEntry=entry;
+  fuelFromSpendContext=false;
+  const f=document.getElementById('form-body');
+  const title=document.getElementById('form-title');
+  title.textContent=entry?'Edit Spending':'Add Spending';
+
+  const cat=entry?entry.cat:'maintenance';
+  const type=entry?entry.type:'oil';
+  const cur=entry?entry.origCur:'SGD';
+
+  f.innerHTML=buildSpendForm(entry);
+  syncFormCat();
+  document.getElementById('form-overlay').style.display='flex';
+}
+
+function buildSpendForm(entry){
+  const cat=entry?entry.cat:'maintenance';
+  const type=entry?entry.type:'oil';
+  const cur=entry?entry.origCur:'SGD';
+  return `
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <div class="seg-control" id="seg-cat">
+        <button class="seg-btn ${cat==='maintenance'?'active':''}" onclick="setFormCat('maintenance')">Maintenance</button>
+        <button class="seg-btn ${cat==='upgrade'?'active':''}" onclick="setFormCat('upgrade')">Upgrade</button>
+        <button class="seg-btn ${cat==='others'?'active':''}" onclick="setFormCat('others')">Others</button>
+      </div>
+      <input type="hidden" id="f-cat" value="${cat}"/>
+    </div>
+    <div class="form-group" id="fg-type">
+      <label class="form-label">Type</label>
+      <select class="form-control" id="f-type" onchange="syncFormType()">
+        <optgroup label="Maintenance">
+          <option value="oil" ${cat==='maintenance'&&type==='oil'?'selected':''}>Annual servicing</option>
+          <option value="tire" ${type==='tire'?'selected':''}>Tire service</option>
+          <option value="brake" ${type==='brake'?'selected':''}>Brake service</option>
+          <option value="suspension" ${type==='suspension'?'selected':''}>Suspension</option>
+          <option value="wash" ${type==='wash'?'selected':''}>Air-con / wash</option>
+          <option value="battery" ${type==='battery'?'selected':''}>Battery</option>
+          <option value="ac" ${type==='ac'?'selected':''}>Air-con</option>
+          <option value="tint" ${type==='tint'?'selected':''}>Window tint</option>
+          <option value="detail" ${type==='detail'?'selected':''}>Detailing</option>
+          <option value="repair" ${type==='repair'?'selected':''}>Repair</option>
+          <option value="parts" ${type==='parts'?'selected':''}>Parts / accessories</option>
+        </optgroup>
+        <optgroup label="Upgrade">
+          <option value="tune" ${type==='tune'?'selected':''}>Tune / ECU</option>
+        </optgroup>
+        <optgroup label="Others">
+          <option value="tax" ${type==='tax'?'selected':''}>Road tax</option>
+          <option value="insurance" ${type==='insurance'?'selected':''}>Insurance</option>
+          <option value="instalment" ${type==='instalment'?'selected':''}>Monthly instalment</option>
+          <option value="__fuel__">Fuel (→ Fuel log)</option>
+          <option value="parking" ${type==='parking'?'selected':''}>Parking / Toll</option>
+        </optgroup>
+      </select>
+    </div>
+    <div id="fuel-banner" style="display:none" class="banner banner-purple">
+      <i class="ti ti-gas-station"></i>
+      <span>Fuel entries are managed in Fuel log</span>
+      <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="closeForm();goTab('fuel')">Go to Fuel log →</button>
+    </div>
+    <div id="fg-rest">
+      <div class="form-group">
+        <label class="form-label">Label (optional)</label>
+        <input class="form-control" id="f-custom" placeholder="e.g. Revol Carz annual service" value="${esc(entry?entry.custom||'':'')}"/>
+      </div>
+      <div class="inline-row">
+        <div class="form-group">
+          <label class="form-label">Mileage (km)</label>
+          <input class="form-control" type="number" id="f-km" placeholder="0" value="${entry?entry.km||'':''}"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input class="form-control" type="date" id="f-date" value="${entry?entry.date:today()}"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Currency</label>
+        <select class="form-control" id="f-cur" onchange="syncFxRow()">
+          <option value="SGD" ${cur==='SGD'?'selected':''}>SGD</option>
+          <option value="MYR" ${cur==='MYR'?'selected':''}>MYR</option>
+          <option value="OTHER" ${cur==='OTHER'?'selected':''}>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="f-amt-label">Amount (S$)</label>
+        <input class="form-control" type="number" step="0.01" id="f-amt" placeholder="0.00" value="${entry&&entry.origCur==='SGD'?entry.sgd:''}"/>
+      </div>
+      <div id="fx-row" style="display:${cur!=='SGD'?'block':'none'}">
+        <div class="fx-row">
+          <div class="inline-row" style="gap:8px;align-items:center">
+            <div>
+              <label class="form-label" id="f-fx-amt-label">Amount (${cur})</label>
+              <input class="form-control" type="number" step="0.01" id="f-fx-amt" placeholder="0.00" value="${entry&&entry.origCur!=='SGD'?entry.origAmt:''}" oninput="calcFx()"/>
+            </div>
+            <div>
+              <label class="form-label">Rate (${cur} per S$1)</label>
+              <input class="form-control" type="number" step="0.0001" id="f-fx-rate" placeholder="e.g. 3.04" value="${entry&&entry.origCur!=='SGD'?entry.fxRate:''}" oninput="calcFx()"/>
+            </div>
+          </div>
+          <div id="fx-result" style="margin-top:6px;font-size:12px;color:var(--text2)"></div>
+        </div>
+      </div>
+      <div class="form-group" id="fg-next" style="display:${(!entry||entry.cat!=='upgrade')?'block':'none'}">
+        <label class="form-label">Next service / renewal date (optional)</label>
+        <input class="form-control" type="date" id="f-next" value="${entry?entry.nextDate||'':''}"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-control" id="f-notes" rows="2" placeholder="Optional notes">${esc(entry?entry.notes||'':'')}</textarea>
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--text2)">
+          <input type="checkbox" id="f-noinv" ${entry&&entry.noInvoice?'checked':''}/> No invoice (exclude from cost totals)
+        </label>
+      </div>
+    </div>
+  `;
+  syncFormCat();
+}
+
+function setFormCat(cat){
+  document.getElementById('f-cat').value=cat;
+  document.querySelectorAll('#seg-cat .seg-btn').forEach(b=>{
+    b.classList.toggle('active',b.textContent.toLowerCase()===cat);
+  });
+  syncFormCat();
+}
+
+function syncFormCat(){
+  const cat=document.getElementById('f-cat')?.value;
+  const type=document.getElementById('f-type')?.value;
+  if(!cat) return;
+  const next=document.getElementById('fg-next');
+  if(next) next.style.display=cat==='upgrade'?'none':'block';
+  syncFormType();
+}
+
+function syncFormType(){
+  const type=document.getElementById('f-type')?.value;
+  const fuelBanner=document.getElementById('fuel-banner');
+  const rest=document.getElementById('fg-rest');
+  if(type==='__fuel__'){
+    if(fuelBanner) fuelBanner.style.display='flex';
+    if(rest) rest.style.display='none';
+  } else {
+    if(fuelBanner) fuelBanner.style.display='none';
+    if(rest) rest.style.display='block';
+  }
+}
+
+function syncFxRow(){
+  const cur=document.getElementById('f-cur')?.value;
+  const row=document.getElementById('fx-row');
+  if(!row) return;
+  row.style.display=cur!=='SGD'?'block':'none';
+  const amtLabel=document.getElementById('f-amt-label');
+  if(amtLabel) amtLabel.textContent=cur==='SGD'?'Amount (S$)':'Amount (S$, converted)';
+  const fxLabel=document.getElementById('f-fx-amt-label');
+  if(fxLabel) fxLabel.textContent=`Amount (${cur})`;
+}
+
+function calcFx(){
+  const amt=parseFloat(document.getElementById('f-fx-amt')?.value)||0;
+  const rate=parseFloat(document.getElementById('f-fx-rate')?.value)||1;
+  const result=amt/rate;
+  const res=document.getElementById('fx-result');
+  if(res) res.textContent=`= S$ ${fmtN(result)}`;
+  const fAmt=document.getElementById('f-amt');
+  if(fAmt) fAmt.value=result.toFixed(2);
+}
+
+function closeForm(){
+  document.getElementById('form-overlay').style.display='none';
+  editingEntry=null;
+}
+
+function saveSpending(){
+  const cat=document.getElementById('f-cat').value;
+  const type=document.getElementById('f-type').value;
+  if(type==='__fuel__') return;
+  const custom=document.getElementById('f-custom')?.value.trim()||'';
+  const km=parseInt(document.getElementById('f-km')?.value)||0;
+  const date=document.getElementById('f-date')?.value||today();
+  const cur=document.getElementById('f-cur')?.value||'SGD';
+  const sgd=parseFloat(document.getElementById('f-amt')?.value)||0;
+  const origAmt=cur!=='SGD'?parseFloat(document.getElementById('f-fx-amt')?.value)||sgd:sgd;
+  const fxRate=cur!=='SGD'?parseFloat(document.getElementById('f-fx-rate')?.value)||1:1;
+  const nextDate=document.getElementById('f-next')?.value||'';
+  const notes=document.getElementById('f-notes')?.value.trim()||'';
+  const noInvoice=document.getElementById('f-noinv')?.checked||false;
+
+  if(editingEntry){
+    const idx=DATA.maint.findIndex(m=>m.id===editingEntry.id);
+    if(idx>=0) DATA.maint[idx]={...DATA.maint[idx],cat,type,custom,km,sgd,origAmt,origCur:cur,fxRate,date,nextDate,notes,noInvoice};
+  } else {
+    DATA.maint.push({id:uid(),cat,type,custom,km,sgd,origAmt,origCur:cur,fxRate,date,nextDate,notes,noInvoice});
+  }
+  save(DATA);
+  closeForm();
+  renderTab(currentTab);
+}
+
+function openFuelFormFromSpendings(){
+  fuelFromSpendContext=true;
+  openFuelForm(null,true);
+}
+
+// ============================================================
+// FUEL LOG TAB
+// ============================================================
+function renderFuel(opts={}){
+  const el=document.getElementById('tab-fuel');
+  const fuels=(DATA.fuel||[]).sort((a,b)=>b.date.localeCompare(a.date));
+  const now=new Date();
+  const yr=now.getFullYear();
+  const mo=now.getMonth();
+  const moName=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][mo];
+  
+  // Stats
+  let histAvg='-', moAvg='-', yrSpent=0, yrCount=0;
+  const withOdo=fuels.filter(f=>f.odo>0);
+  if(withOdo.length>1){
+    const totalKm=withOdo[0].odo-withOdo[withOdo.length-1].odo;
+    const totalL=withOdo.slice(0,-1).reduce((s,f)=>s+(+f.litres||0),0);
+    if(totalKm>0&&totalL>0) histAvg=(totalL/totalKm*100).toFixed(1);
+  }
+  const moFuels=fuels.filter(f=>{const d=parseDate(f.date);return d&&d.getFullYear()===yr&&d.getMonth()===mo;});
+  if(moFuels.length>1){
+    const moKm=moFuels[0].odo-moFuels[moFuels.length-1].odo;
+    const moL=moFuels.slice(0,-1).reduce((s,f)=>s+(+f.litres||0),0);
+    if(moKm>0&&moL>0) moAvg=(moL/moKm*100).toFixed(1);
+  }
+  const yrFuels=fuels.filter(f=>f.date.startsWith(yr+''));
+  yrSpent=yrFuels.reduce((s,f)=>s+(+f.price||0),0);
+  yrCount=yrFuels.length;
+
+  el.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2 style="font-size:17px;font-weight:600">Fuel log</h2>
+      <button class="btn btn-blue" onclick="openFuelForm()"><i class="ti ti-plus"></i> Add fill-up</button>
+    </div>
+    ${fuels.length>0?`
+    <div class="fuel-stats">
+      <div class="card"><div class="stat-label">Historical avg</div><div class="stat-value-sm">${histAvg} <span style="font-size:12px">L/100km</span></div></div>
+      <div class="card"><div class="stat-label">${moName} avg</div><div class="stat-value-sm">${moAvg} <span style="font-size:12px">L/100km</span></div></div>
+      <div class="card"><div class="stat-label">Spent in ${yr}</div><div class="stat-value-sm">${fmt(yrSpent)}</div></div>
+      <div class="card"><div class="stat-label">Fill-ups in ${yr}</div><div class="stat-value-sm">${yrCount}</div></div>
+    </div>`:''}
+    ${fuels.map(f=>`
+    <div class="spend-item">
+      <div class="spend-item-left">
+        <div class="spend-item-icon icon-blue"><i class="ti ti-gas-station"></i></div>
+      <div style="min-width:0;flex:1">
+          <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(f.station||'Fill-up')}${f.fueltype?' — '+esc(f.fueltype):''}</div>
+          <div class="spend-meta">${f.date}${f.odo?' · '+f.odo.toLocaleString()+' km':''}${f.litres?' · '+f.litres+'L':''}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+        <div class="spend-item-actions">
+          <button class="btn-icon" onclick="openFuelForm(DATA.fuel.find(x=>x.id==='${f.id}'),true)"><i class="ti ti-pencil"></i></button>
+          <button class="btn-icon" style="color:var(--red)" onclick="deleteFuel('${f.id}')"><i class="ti ti-trash"></i></button>
+        </div>
+        <div style="text-align:right">
+          <div class="spend-amount">${fmt(f.price)}</div>
+          ${f.litres?`<div class="spend-amount-sub">${(+f.price/+f.litres).toFixed(3)}/L</div>`:''}
+        </div>
+      </div>
+    </div>`).join('')}
+    ${fuels.length===0?'<div style="color:var(--text3);text-align:center;padding:40px 0">No fill-ups logged yet</div>':''}
+  `;
+
+  if(opts.editId){
+    const f=DATA.fuel.find(x=>x.id===opts.editId);
+    if(f) openFuelForm(f,true);
+  }
+}
+
+let editingFuel=null;
+let fuelEditFromFuelTab=false;
+
+function openFuelForm(entry=null, fromFuelTab=false){
+  editingFuel=entry;
+  fuelEditFromFuelTab=fromFuelTab;
+  const title=document.getElementById('fuel-form-title');
+  title.textContent=entry?'Edit Fill-up':'Add Fill-up';
+  const body=document.getElementById('fuel-form-body');
+  
+  const fromSpendHint=fromFuelTab&&entry?`<div class="banner banner-blue" style="margin-bottom:12px"><i class="ti ti-info-circle"></i> Editing fill-up — saved to Fuel log</div>`:'';
+  
+  body.innerHTML=`
+    ${fromSpendHint}
+    <div class="form-group"><label class="form-label">Petrol station (optional)</label><input class="form-control" id="ff-station" value="${esc(entry?entry.station||'':'')}"/></div>
+    <div class="form-group"><label class="form-label">Fuel type</label>
+      <select class="form-control" id="ff-type">
+        ${['Ron 95','Ron 97','Ron 98','V-Power'].map(t=>`<option ${entry&&entry.fueltype===t?'selected':''}>${t}</option>`).join('')}
+      </select>
+    </div>
+    <div class="inline-row">
+      <div class="form-group"><label class="form-label">Litres</label><input class="form-control" type="number" step="0.01" id="ff-litres" value="${entry?entry.litres||'':''}"/></div>
+      <div class="form-group"><label class="form-label">Price paid (S$)</label><input class="form-control" type="number" step="0.01" id="ff-price" value="${entry?entry.price||'':''}"/></div>
+    </div>
+    <div class="inline-row">
+      <div class="form-group"><label class="form-label">Odometer (km)</label><input class="form-control" type="number" id="ff-odo" value="${entry?entry.odo||'':''}"/></div>
+      <div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date" id="ff-date" value="${entry?entry.date:today()}"/></div>
+    </div>
+  `;
+  document.getElementById('fuel-overlay').style.display='flex';
+}
+
+function closeFuelForm(){
+  document.getElementById('fuel-overlay').style.display='none';
+  editingFuel=null;
+}
+
+function saveFuel(){
+  const station=document.getElementById('ff-station')?.value.trim()||'';
+  const fueltype=document.getElementById('ff-type')?.value||'Ron 95';
+  const litres=document.getElementById('ff-litres')?.value||'';
+  const price=document.getElementById('ff-price')?.value||'';
+  const odo=parseInt(document.getElementById('ff-odo')?.value)||0;
+  const date=document.getElementById('ff-date')?.value||today();
+
+  if(!DATA.fuel) DATA.fuel=[];
+  if(editingFuel){
+    const idx=DATA.fuel.findIndex(f=>f.id===editingFuel.id);
+    if(idx>=0) DATA.fuel[idx]={...DATA.fuel[idx],station,fueltype,litres,price,odo,date};
+  } else {
+    DATA.fuel.push({id:uid(),station,fueltype,litres,price,odo,date});
+  }
+  save(DATA);
+  closeFuelForm();
+  goTab('fuel');
+}
+
+async function deleteFuel(id){
+  if(!await appConfirm('Delete this fill-up?')) return;
+  DATA.fuel=DATA.fuel.filter(f=>f.id!==id);
+  save(DATA);
+  renderTab('fuel');
+}
+
+// ============================================================
+// DYNO TAB
+// ============================================================
+function renderDyno(){
+  document.getElementById('tab-dyno').innerHTML=`
+    <h2 style="font-size:17px;font-weight:600;margin-bottom:16px">Dyno results</h2>
+    <div class="dyno-grid">
+      <div class="dyno-card">
+        <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Base (stock)</div>
+        <div class="dyno-hp" style="color:var(--text2)">126 hp</div>
+        <div class="dyno-nm">210 Nm</div>
+      </div>
+      <div class="dyno-card tuned">
+        <div style="font-size:11px;color:var(--blue);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Tuned</div>
+        <div class="dyno-hp">164 hp</div>
+        <div class="dyno-nm">297 Nm</div>
+        <div class="dyno-gain">+38 hp (+30%) · +87 Nm (+41%)</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="stat-label" style="margin-bottom:10px">Session details</div>
+      ${[
+        ['Date','27 Jun 2026'],
+        ['Tuner','Alvin Tan — Monster Tune LLP'],
+        ['Tune type','Custom ECU + Gearbox'],
+        ['Power gain','+38 hp (+30%)'],
+        ['Torque gain','+87 Nm (+41%)'],
+        ['Invoice total','S$1,242.60 (incl. GST)'],
+      ].map(([k,v])=>`<div class="param-row"><span class="param-key">${k}</span><span class="param-val">${v}</span></div>`).join('')}
+    </div>
+    <div class="section-title">Invoice breakdown</div>
+    <div class="card">
+      ${[
+        ['Custom ECU tuning','S$690.00'],
+        ['Gearbox tuning','S$450.00'],
+        ['GST (9%)','S$102.60'],
+      ].map(([k,v])=>`<div class="param-row"><span class="param-key">${k}</span><span class="param-val">${v}</span></div>`).join('')}
+      <div class="param-row" style="border-top:1px solid var(--border);margin-top:4px;padding-top:10px"><span class="param-key" style="font-weight:600">Total</span><span class="param-val" style="color:var(--blue)">S$1,242.60</span></div>
+    </div>
+  `;
+}
+
+// ============================================================
+// IDEAS TAB
+// ============================================================
+function renderIdeas(){
+  const el=document.getElementById('tab-ideas');
+  const ideas=[...(DATA.ideas||[])].sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||b.date.localeCompare(a.date));
+  el.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h2 style="font-size:17px;font-weight:600">Ideas board</h2>
+      <button class="btn btn-blue" onclick="openIdeaForm()"><i class="ti ti-plus"></i> Add idea</button>
+    </div>
+    <div class="ideas-grid">
+      ${ideas.map(idea=>`
+      <div class="idea-card ${idea.pinned?'pinned':''}">
+        <div class="idea-actions">
+          <button class="btn-icon ${idea.pinned?'pin-icon':''}" onclick="togglePin('${idea.id}')" title="${idea.pinned?'Unpin':'Pin'}"><i class="ti ti-pin${idea.pinned?'-filled':''}"></i></button>
+          <button class="btn-icon" style="color:var(--red)" onclick="deleteIdea('${idea.id}')"><i class="ti ti-trash"></i></button>
+        </div>
+        <div class="idea-tag tag-${idea.tag}">${idea.tag}</div>
+        ${idea.pinned?'<span style="position:absolute;top:10px;left:10px;font-size:12px;color:var(--blue)"><i class="ti ti-pin-filled"></i></span>':''}
+        <div class="idea-title">${idea.title}</div>
+        <div class="idea-body">${idea.body}</div>
+        <div class="idea-date">${idea.date}</div>
+      </div>`).join('')}
+      ${ideas.length===0?'<div style="color:var(--text3);grid-column:span 2;text-align:center;padding:40px 0">No ideas yet</div>':''}
+    </div>
+  `;
+}
+
+function openIdeaForm(){ document.getElementById('idea-overlay').style.display='flex'; }
+function closeIdeaForm(){ document.getElementById('idea-overlay').style.display='none'; }
+
+function saveIdea(){
+  const title=document.getElementById('idea-title-input')?.value.trim();
+  const tag=document.getElementById('idea-tag-input')?.value||'maintenance';
+  const body=document.getElementById('idea-body-input')?.value.trim()||'';
+  if(!title) return;
+  if(!DATA.ideas) DATA.ideas=[];
+  DATA.ideas.push({id:uid(),title,tag,body,date:today(),pinned:false});
+  save(DATA);
+  closeIdeaForm();
+  renderIdeas();
+}
+
+function togglePin(id){
+  const idea=DATA.ideas.find(i=>i.id===id);
+  if(idea) idea.pinned=!idea.pinned;
+  save(DATA); renderIdeas();
+}
+
+async function deleteIdea(id){
+  if(!await appConfirm('Delete this idea?')) return;
+  DATA.ideas=DATA.ideas.filter(i=>i.id!==id);
+  save(DATA); renderIdeas();
+}
+
+// ============================================================
+// HISTORY TAB
+// ============================================================
+function renderHistory(){
+  const el=document.getElementById('tab-history');
+  const now=new Date();
+  const curMK=currentMonthKey();
+  
+  // Generate all months from HIST_START to now
+  const start=parseDate(HIST_START);
+  const months=[];
+  let d=new Date(start.getFullYear(),start.getMonth(),1);
+  while(d<=now){
+    months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));
+    d=new Date(d.getFullYear(),d.getMonth()+1,1);
+  }
+  months.reverse();
+
+  // Build monthly totals
+  const ownedEntries=getOwnedEntries().filter(m=>!m.noInvoice);
+  const monthData=months.map(mk=>{
+    const entries=ownedEntries.filter(m=>monthKey(m.date)===mk);
+    const maint=entries.filter(m=>m.cat==='maintenance').reduce((s,m)=>s+m.sgd,0);
+    const upgrade=entries.filter(m=>m.cat==='upgrade').reduce((s,m)=>s+m.sgd,0);
+    const fuel=(DATA.fuel||[]).filter(f=>monthKey(f.date)===mk).reduce((s,f)=>s+(+f.price||0),0);
+    const parking=entries.filter(m=>m.type==='parking').reduce((s,m)=>s+m.sgd,0);
+    const others=entries.filter(m=>m.cat==='others'&&m.type!=='parking').reduce((s,m)=>s+m.sgd,0);
+    const inst=HARDCODED_INSTALMENT;
+    const total=maint+upgrade+fuel+parking+others+inst;
+    return {mk,maint,upgrade,fuel,parking,others,inst,total};
+  });
+
+  const maxTotal=monthData.reduce((mx,m)=>Math.max(mx,m.total),1);
+  const tracked=months.length;
+  const avg=monthData.reduce((s,m)=>s+m.total,0)/Math.max(1,tracked);
+  const highestMonth=monthData.reduce((best,m)=>m.total>best.total?m:best,monthData[0]||{total:0,mk:''});
+
+  el.innerHTML=`
+    <h2 style="font-size:17px;font-weight:600;margin-bottom:16px">History</h2>
+    <div class="card-grid-3" style="margin-bottom:16px">
+      <div class="card"><div class="stat-label">Months tracked</div><div class="stat-value">${tracked}</div></div>
+      <div class="card"><div class="stat-label">Avg / month</div><div class="stat-value blue">${fmt(avg)}</div></div>
+      <div class="card"><div class="stat-label">Highest month</div><div class="stat-value orange">${fmt(highestMonth.total)}</div><div class="stat-sub">${highestMonth.mk?monthLabel(highestMonth.mk):''}</div></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;font-size:11px;color:var(--text3)">
+      <span style="color:var(--yellow)">■</span> Instalment
+      <span style="color:var(--orange)">■</span> Maintenance
+      <span style="color:var(--purple)">■</span> Upgrade
+      <span style="color:var(--cyan)">■</span> Others
+      <span style="color:var(--indigo)">■</span> Fuel
+      <span style="color:var(--green)">■</span> Parking
+    </div>
+    ${monthData.map(m=>`
+    <div class="hist-row">
+      <div class="hist-header">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="hist-label">${monthLabel(m.mk)}</span>
+          ${m.mk===curMK?'<span class="badge badge-blue">current</span>':''}
+        </div>
+        <span class="hist-amount">${fmt(m.total)}</span>
+      </div>
+      <div class="hist-bar-wrap">
+        <div class="hist-seg" style="width:${(m.inst/maxTotal*100).toFixed(1)}%;background:var(--yellow)"></div>
+        <div class="hist-seg" style="width:${(m.maint/maxTotal*100).toFixed(1)}%;background:var(--orange)"></div>
+        <div class="hist-seg" style="width:${(m.upgrade/maxTotal*100).toFixed(1)}%;background:var(--purple)"></div>
+        <div class="hist-seg" style="width:${(m.others/maxTotal*100).toFixed(1)}%;background:var(--cyan)"></div>
+        <div class="hist-seg" style="width:${(m.fuel/maxTotal*100).toFixed(1)}%;background:var(--indigo)"></div>
+        <div class="hist-seg" style="width:${(m.parking/maxTotal*100).toFixed(1)}%;background:var(--green)"></div>
+      </div>
+    </div>`).join('')}
+  `;
+}
+
+// ============================================================
+// FINANCE TAB
+// ============================================================
+let finSlider=1;
+let finSalePrice=0;
+
+function prorateUnused(entry, liqDate){
+  if(!entry||!entry.nextDate) return 0;
+  const liq=parseDate(liqDate);
+  const start=parseDate(entry.date);
+  const end=parseDate(entry.nextDate);
+  if(liq>=end) return 0;
+  if(liq<=start) return entry.sgd;
+  return entry.sgd*(end-liq)/(end-start);
+}
+
+function getLiqDate(month){
+  const start=parseDate(PURCHASE_DATE);
+  const d=new Date(start.getFullYear(),start.getMonth()+month-1,15);
+  return d.toISOString().slice(0,10);
+}
+
+function getMonthLabel(month){
+  const start=parseDate(PURCHASE_DATE);
+  const d=new Date(start.getFullYear(),start.getMonth()+month-1,1);
+  return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear();
+}
+
+function calcEMC(month, salePrice){
+  const paidInstalments=Math.min(month,LOAN_MONTHS);
+  const totalInstalment=paidInstalments*HARDCODED_INSTALMENT;
+  const remainingInstalments=Math.max(0,LOAN_MONTHS-paidInstalments);
+  const remainingLoan=remainingInstalments*HARDCODED_INSTALMENT;
+
+  const insEntry=DATA.maint.find(m=>m.type==='insurance'&&m.date>=CUTOFF);
+  const taxEntry=DATA.maint.find(m=>m.type==='tax'&&m.date>=CUTOFF);
+  const liqDate=getLiqDate(month);
+
+  const insUnused=prorateUnused(insEntry,liqDate);
+  const insConsumed=insEntry?(insEntry.sgd-insUnused):0;
+  const taxUnused=prorateUnused(taxEntry,liqDate);
+  const taxConsumed=taxEntry?(taxEntry.sgd-taxUnused):0;
+
+  const loanShortfall=Math.max(0,remainingLoan-salePrice);
+  const loanSurplus=Math.max(0,salePrice-remainingLoan);
+
+  const totalCost=DOWN_PAYMENT+totalInstalment+insConsumed+taxConsumed+loanShortfall-loanSurplus-insUnused-taxUnused;
+  const emc=totalCost/month;
+
+  return {paidInstalments,totalInstalment,remainingInstalments,remainingLoan,
+    insUnused,insConsumed,taxUnused,taxConsumed,loanShortfall,loanSurplus,
+    totalCost,emc,liqDate,insEntry,taxEntry};
+}
+
+function renderFinance(){
+  const el=document.getElementById('tab-finance');
+  const insEntry=DATA.maint.find(m=>m.type==='insurance'&&m.date>=CUTOFF);
+  const taxEntry=DATA.maint.find(m=>m.type==='tax'&&m.date>=CUTOFF);
+
+  el.innerHTML=`
+    <h2 style="font-size:17px;font-weight:600;margin-bottom:16px">Finance</h2>
+    <div class="finance-params" style="margin-bottom:16px">
+      <div class="stat-label" style="margin-bottom:10px">Fixed parameters</div>
+      ${[
+        ['Purchase price',fmt(PURCHASE_PRICE)],
+        ['Down payment',fmt(DOWN_PAYMENT)],
+        ['Loan amount',fmt(LOAN_AMOUNT)],
+        ['Monthly instalment',`${fmt(HARDCODED_INSTALMENT)} × ${LOAN_MONTHS} months`],
+        ['Total loan repayment',fmt(HARDCODED_INSTALMENT*LOAN_MONTHS)],
+        ['1st instalment','01 Jun 2026'],
+        ['Loan end','Aug 2030'],
+        ['Insurance',insEntry?`${fmt(insEntry.sgd)} · ${insEntry.date} → ${insEntry.nextDate}`:'—'],
+        ['Road tax',taxEntry?`${fmt(taxEntry.sgd)} · ${taxEntry.date} → ${taxEntry.nextDate}`:'—'],
+      ].map(([k,v])=>`<div class="param-row"><span class="param-key">${k}</span><span class="param-val">${v}</span></div>`).join('')}
+    </div>
+
+    <div class="section-title">Liquidation simulator</div>
+    <div class="card" style="margin-bottom:12px">
+      <div style="margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+          <span style="font-weight:500">When do you sell?</span>
+          <span id="fin-month-label" style="color:var(--blue);font-weight:600">Month 1 of 50 — Jun 2026</span>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" class="slider" min="1" max="50" value="${finSlider}" id="fin-slider" oninput="onFinSlider(this.value)"/>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3)">
+          <span>M1</span><span>M10</span><span>M20</span><span>M30</span><span>M40</span><span>M50</span>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <label class="form-label" id="fin-sale-label">What you sell the car for at month 1 (Jun 2026)</label>
+        <input class="form-control" type="number" step="100" id="fin-sale" value="${finSalePrice}" placeholder="0" oninput="onFinSale(this.value)" style="font-size:20px;font-weight:600;height:52px"/>
+        <div style="font-size:11px;color:var(--text3);margin-top:4px">Higher sale price = lower effective cost. Enter 0 to see cost without selling.</div>
+      </div>
+    </div>
+    <div id="fin-result"></div>
+  `;
+  updateFinResult();
+}
+
+function onFinSlider(v){
+  finSlider=parseInt(v);
+  const lbl=document.getElementById('fin-month-label');
+  if(lbl) lbl.textContent=`Month ${finSlider} of 50 — ${getMonthLabel(finSlider)}`;
+  const saleLbl=document.getElementById('fin-sale-label');
+  if(saleLbl) saleLbl.textContent=`What you sell the car for at month ${finSlider} (${getMonthLabel(finSlider)})`;
+  updateFinResult();
+}
+
+function onFinSale(v){
+  finSalePrice=parseFloat(v)||0;
+  updateFinResult();
+}
+
+function updateFinResult(){
+  const {paidInstalments,totalInstalment,remainingInstalments,remainingLoan,
+    insUnused,insConsumed,taxUnused,taxConsumed,loanShortfall,loanSurplus,
+    totalCost,emc}=calcEMC(finSlider,finSalePrice);
+
+  const netLiq=finSalePrice-remainingLoan-insUnused-taxUnused;
+  
+  document.getElementById('fin-result').innerHTML=`
+    <div class="emc-breakdown">
+      <div style="font-size:12px;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.06em">Cost breakdown</div>
+      <div class="emc-line"><span style="color:var(--text2)">Down payment (upfront)</span><span>+${fmt(DOWN_PAYMENT)}</span></div>
+      <div class="emc-line"><span style="color:var(--text2)">Instalments paid (${paidInstalments} × ${fmt(HARDCODED_INSTALMENT)})</span><span>+${fmt(totalInstalment)}</span></div>
+      <div class="emc-line"><span style="color:var(--text2)">Insurance consumed (prorated)</span><span>+${fmt(insConsumed)}</span></div>
+      <div class="emc-line"><span style="color:var(--text2)">Road tax consumed (prorated)</span><span>+${fmt(taxConsumed)}</span></div>
+      <hr class="emc-divider"/>
+      <div class="emc-line"><span style="color:var(--text2)">Car sold for</span><span style="color:var(--green)">+${fmt(finSalePrice)}</span></div>
+      ${remainingLoan>0?`<div class="emc-line"><span style="color:var(--text2)">Remaining loan cleared</span><span style="color:var(--red)">−${fmt(remainingLoan)}</span></div>`:''}
+      ${loanShortfall>0?`<div class="emc-line"><span style="color:var(--red)">Loan shortfall (you top up)</span><span style="color:var(--red)">+${fmt(loanShortfall)}</span></div>`:''}
+      ${insUnused>0?`<div class="emc-line"><span style="color:var(--text2)">Insurance unused refund</span><span style="color:var(--green)">+${fmt(insUnused)}</span></div>`:''}
+      ${taxUnused>0?`<div class="emc-line"><span style="color:var(--text2)">Road tax unused refund</span><span style="color:var(--green)">+${fmt(taxUnused)}</span></div>`:''}
+      <hr class="emc-divider"/>
+      <div class="emc-line"><span style="font-weight:500">Total cost absorbed</span><span style="font-weight:600">${fmt(totalCost)}</span></div>
+      <div class="emc-total"><span>EMC (effective monthly cost)</span><span style="color:var(--blue)">${fmt(emc)}/mo</span></div>
+    </div>
+    <div class="finance-cards">
+      <div class="card"><div class="stat-label">Loan progress</div><div class="stat-value-sm">${(paidInstalments/LOAN_MONTHS*100).toFixed(0)}%</div></div>
+      <div class="card"><div class="stat-label">Instalments paid</div><div class="stat-value-sm">${fmt(totalInstalment)}</div></div>
+      <div class="card"><div class="stat-label">Remaining loan</div><div class="stat-value-sm">${fmt(remainingLoan)}</div></div>
+      <div class="card"><div class="stat-label">Net liquidation</div><div class="stat-value-sm ${netLiq>=0?'green':'red'}">${fmt(netLiq)}</div><div class="stat-sub">${netLiq>=0?'in pocket':'you top up'}</div></div>
+    </div>
+  `;
+}
+
+// ============================================================
+// SETTINGS TAB
+// ============================================================
+function renderSettings(){
+  const s=DATA.settings;
+  document.getElementById('tab-settings').innerHTML=`
+    <h2 style="font-size:17px;font-weight:600;margin-bottom:16px">Settings</h2>
+    <div class="card" style="margin-bottom:16px">
+      <div class="stat-label" style="margin-bottom:12px">Vehicle</div>
+      <div class="form-group"><label class="form-label">Nickname</label><input class="form-control" id="s-nick" value="${s.nick||'My BMW'}"/></div>
+      <div class="form-group"><label class="form-label">Plate</label><input class="form-control" id="s-plate" value="${s.plate||'SMY4012D'}"/></div>
+      <div class="inline-row">
+        <div class="form-group"><label class="form-label">Current mileage (km)</label><input class="form-control" type="number" id="s-miles" value="${s.miles||71000}"/></div>
+        <div class="form-group"><label class="form-label">Service interval (km)</label><input class="form-control" type="number" id="s-oilint" value="${s.oilint||10000}"/></div>
+      </div>
+      <button class="btn btn-blue" onclick="saveSettings()"><i class="ti ti-check"></i> Save</button>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="stat-label" style="margin-bottom:10px">Export data</div>
+      <button class="btn btn-ghost" onclick="exportData()"><i class="ti ti-copy"></i> Copy JSON to clipboard</button>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="stat-label" style="margin-bottom:10px">Import data</div>
+      <div class="form-group"><textarea class="form-control" id="s-import" rows="4" placeholder="Paste exported JSON here..."></textarea></div>
+      <button class="btn btn-ghost" onclick="importData()"><i class="ti ti-upload"></i> Import</button>
+    </div>
+
+    <div class="banner banner-orange" style="margin-bottom:16px">
+      <i class="ti ti-info-circle"></i>
+      Export your data regularly as a backup. Import it on any new device to restore.
+    </div>
+
+    <div class="danger-zone">
+      <div class="danger-title">Danger zone</div>
+      <button class="btn btn-red" onclick="clearAll()"><i class="ti ti-trash"></i> Clear all data</button>
+    </div>
+  `;
+}
+
+function saveSettings(){
+  DATA.settings={
+    nick:document.getElementById('s-nick').value.trim()||'My BMW',
+    plate:document.getElementById('s-plate').value.trim()||'SMY4012D',
+    miles:parseInt(document.getElementById('s-miles').value)||71000,
+    oilint:parseInt(document.getElementById('s-oilint').value)||10000,
+  };
+  save(DATA);
+  document.getElementById('hdr-plate').textContent=DATA.settings.plate;
+  document.getElementById('hdr-miles').textContent=(DATA.settings.miles||0).toLocaleString('en-SG')+' km';
+  appAlert('Settings saved!');
+}
+
+function exportData(){
+  navigator.clipboard.writeText(JSON.stringify(DATA,null,2))
+    .then(()=>appAlert('Data copied to clipboard!'))
+    .catch(()=>{});
+}
+
+function importData(){
+  const raw=document.getElementById('s-import').value.trim();
+  if(!raw) return;
+  try{
+    const d=JSON.parse(raw);
+    if(!d.maint) throw new Error('Invalid data');
+    Object.assign(DATA,d);
+    save(DATA);
+    appAlert('Data imported successfully!');
+    renderTab(currentTab);
+  }catch(e){
+    appAlert('Import failed: invalid JSON');
+  }
+}
+
+async function clearAll(){
+  if(!await appConfirm('This will delete ALL data. Are you sure?')) return;
+  if(!await appConfirm('Really delete everything? This cannot be undone.')) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  try{ if(window.storage && window.storage.delete) window.storage.delete(KEY,false).catch(()=>{}); }catch(e){}
+  DATA=load();
+  appAlert('Data cleared.');
+  renderTab(currentTab);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+// Single async bootstrap: wait for the authoritative saved data before
+// rendering anything, so there's no race between a placeholder render
+// and the real data arriving mid-interaction.
+(async function boot(){
+  DATA = ensureIds(await loadRemote());
+  if(!DATA.fuel) DATA.fuel=[];
+  if(!DATA.ideas) DATA.ideas=JSON.parse(JSON.stringify(DEFAULT_DATA.ideas));
+  save(DATA);
+  buildNav();
+  renderTab('overview');
+  document.getElementById('hdr-plate').textContent=DATA.settings.plate||'SMY4012D';
+  document.getElementById('hdr-miles').textContent=((DATA.settings.miles||71000).toLocaleString('en-SG'))+' km';
+})();
+
+</script>
+</body>
+</html>
